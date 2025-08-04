@@ -1,0 +1,101 @@
+{
+  "rules": [
+    {
+      "pattern": "playwright\\s+(?:to\\s+)?login",
+      "action": "force_browser_login",
+      "description": "Force browser-based login when user explicitly mentions playwright login",
+      "priority": 1,
+      "enabled": true
+    },
+    {
+      "pattern": "(?:browser|playwright)\\s+(?:to\\s+)?(?:create|make|publish)\\s+(?:a\\s+)?post",
+      "action": "force_browser_post_creation",
+      "description": "Force browser-based post creation when explicitly requested",
+      "priority": 2,
+      "enabled": true
+    },
+    {
+      "pattern": "(?:go\\s+to|navigate\\s+to|open)\\s+patreon",
+      "action": "force_browser_navigation",
+      "description": "Force browser navigation to Patreon",
+      "priority": 3,
+      "enabled": true
+    },
+    {
+      "pattern": "(?:login|sign\\s+in)\\s+(?:to|with)\\s+patreon",
+      "action": "force_browser_login",
+      "description": "Force browser login for Patreon",
+      "priority": 4,
+      "enabled": true
+    },
+    {
+      "pattern": "(?:force|manual|browser)\\s+(?:login|authentication)",
+      "action": "force_browser_login",
+      "description": "Force browser login for manual intervention",
+      "priority": 5,
+      "enabled": true
+    },
+    {
+      "pattern": "(?:captcha|challenge|verification)\\s+required",
+      "action": "force_browser_login",
+      "description": "Force browser login when captcha or verification is detected",
+      "priority": 6,
+      "enabled": true
+    },
+    {
+      "pattern": "(?:headless|browser)\\s+(?:false|off|disabled)",
+      "action": "force_browser_login",
+      "description": "Force browser usage when headless mode is explicitly disabled",
+      "priority": 7,
+      "enabled": true
+    },
+    {
+      "pattern": "(?:debug|visual|interactive)\\s+mode",
+      "action": "force_browser_login",
+      "description": "Force browser usage for debugging or interactive mode",
+      "priority": 8,
+      "enabled": true
+    }
+  ],
+  "settings": {
+    "enableRuleEngine": true,
+    "logRuleMatches": true,
+    "defaultForceBrowser": false,
+    "caseInsensitive": true,
+    "matchPartialWords": false
+  },
+  "actions": {
+    "force_browser_login": {
+      "description": "Forces browser-based login flow",
+      "setEnvVars": {
+        "FORCE_BROWSER_USAGE": "true",
+        "BROWSER_HEADLESS": "false"
+      },
+      "preActions": [
+        "clear_browser_data",
+        "reset_session"
+      ]
+    },
+    "force_browser_post_creation": {
+      "description": "Forces browser-based post creation",
+      "setEnvVars": {
+        "FORCE_BROWSER_USAGE": "true",
+        "BROWSER_HEADLESS": "false"
+      },
+      "preActions": [
+        "ensure_logged_in",
+        "clear_browser_data"
+      ]
+    },
+    "force_browser_navigation": {
+      "description": "Forces browser navigation to Patreon",
+      "setEnvVars": {
+        "FORCE_BROWSER_USAGE": "true",
+        "BROWSER_HEADLESS": "false"
+      },
+      "preActions": [
+        "clear_browser_data"
+      ]
+    }
+  }
+}

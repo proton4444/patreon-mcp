@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "patreon-mcp": {
+      "command": "node",
+      "args": ["C:/knosso/patreon-mcp/start.js"],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}
