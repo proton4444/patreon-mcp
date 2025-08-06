@@ -740,44 +740,23 @@ class PatreonMCPServer {
           // Try multiple interaction methods
           await passwordSelector.clear();
           await passwordSelector.pressSequentially(password);
-          break;
+
+          // Verify password was filled correctly
+          const passwordValue = await passwordSelector.inputValue();
+          if (passwordValue !== password) {
+            throw new Error(`Password field not filled correctly. Expected: ${password}, Got: ${passwordValue}`);
+          }
+
+          break; // Exit loop if successful
         } catch (error) {
           attempts++;
-          if (attempts >= maxAttempts) {
-        // Specific password field handling with debugging
-      // Wait for password field to be visible and interactive
-      await this.page!.waitForSelector('input[name="current-password"]', { state: 'visible', timeout: 10000 });
-      await this.page!.click('input[name="current-password"]');
-      await this.page!.waitForTimeout(1000);
-      
-      // Force visibility if needed
-      await this.page!.evaluate(() => {
-        const pwd = document.querySelector('input[name="current-password"]');
-        if (pwd) (pwd as HTMLElement).style.display = 'block';
-      });
-      
-      // Take screenshot before password entry
-      if (process.env.BROWSER_HEADLESS === 'false') {
-        await this.page!.screenshot({ path: './logs/login_before_password.png', fullPage: true });
-      }
-      
-      // Fill password with specific approach
-      const passwordField = await this.page!.locator('input[name="current-password"]');
-      await passwordField.clear();
-      await passwordField.fill(password);
-      
-      // Verify password was filled correctly
-      const passwordValue = await passwordField.inputValue();
-      if (passwordValue !== password) {
-        throw new Error(`Password field not filled correctly. Expected: ${password}, Got: ${passwordValue}`);
-      }
-          }
           logger.debug(`Password fill attempt ${attempts} failed, retrying...`);
           await this.page!.waitForTimeout(2000);
+          if (attempts >= maxAttempts) {
+            throw new Error(`Failed to fill password after ${maxAttempts} attempts: ${error}`);
+          }
         }
       }
-
-      // Submit login form with specific selector}
       
       // Verify both fields are filled correctly
       const finalEmailValue = await emailSelector.inputValue();

@@ -55,7 +55,7 @@ export class RulesManager {
       this.config = this.getDefaultConfig();
     }
 
-    return this.config;
+    return this.config!;
   }
 
   private static getDefaultConfig(): RulesConfig {
@@ -151,10 +151,10 @@ export class RulesManager {
     reason: string;
     envVars: Record<string, string>;
   }> {
+    const config = await this.loadConfig();
     const matchResult = await this.matchesRule(input);
     
     if (matchResult.matches && matchResult.action) {
-      const config = await this.loadConfig();
       const actionConfig = config.actions[matchResult.action];
       
       if (actionConfig) {
