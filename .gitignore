@@ -93,6 +93,9 @@ temp/
 *.sln
 *.sw?
 
+# Local machine config (use claude-desktop-config.example.json as template)
+claude-desktop-config.json
+
 # Playwright specific
 /playwright-report/
 /playwright/.cache/
